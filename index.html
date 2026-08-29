@@ -1,0 +1,3387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 maximum-scale=1.0,
+                 user-scalable=no"
+    >
+
+    <meta name="theme-color" content="#090909">
+
+    <title>SUB-ZERO SILVER</title>
+
+    <!-- Telegram Mini App -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background: #090909;
+        }
+
+        body {
+            margin: 0;
+            padding: 0 0 100px;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(255, 35, 145, 0.14),
+                    transparent 38%
+                ),
+                #090909;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        button {
+            border: 0;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 520px;
+            margin: auto;
+            padding: 12px 10px 100px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 39px;
+            height: 39px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff2d95,
+                    #d2086d
+                );
+
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .brand-name {
+            color: #aaa5aa;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .search-btn {
+            width: 40px;
+            height: 40px;
+
+            background: transparent;
+
+            color: #ff3ba0;
+
+            font-size: 28px;
+        }
+
+
+        /* =========================
+           PROFILE BUTTON
+        ========================= */
+
+        .profile-button {
+            min-height: 57px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 8px 14px 8px 8px;
+            margin-bottom: 13px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff218b,
+                    #c50968
+                );
+
+            box-shadow:
+                0 12px 30px
+                rgba(255, 20, 125, .18);
+        }
+
+        .profile-mini-avatar {
+            width: 41px;
+            height: 41px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #51decf;
+
+            color: #111;
+
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .profile-button-text {
+            flex: 1;
+
+            margin-left: 11px;
+
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .profile-button-arrow {
+            font-size: 28px;
+        }
+
+
+        /* =========================
+           BANNERS
+        ========================= */
+
+        .banner {
+            position: relative;
+
+            overflow: hidden;
+
+            height: 190px;
+
+            border-radius: 18px;
+
+            margin-bottom: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #171717,
+                    #0e0e0e
+                );
+
+            border: 1px solid #262026;
+        }
+
+        .banner-slide {
+            position: absolute;
+
+            inset: 0;
+
+            opacity: 0;
+
+            transition: opacity .35s ease;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-content {
+            position: relative;
+
+            z-index: 3;
+
+            height: 100%;
+
+            padding: 20px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at 80% 50%,
+                    rgba(255, 31, 142, .25),
+                    transparent 35%
+                );
+        }
+
+        .banner-small {
+            margin-bottom: 5px;
+
+            color: #ff3a9e;
+
+            font-size: 11px;
+            font-weight: 900;
+
+            letter-spacing: 1px;
+        }
+
+        .banner-title {
+            max-width: 245px;
+
+            margin: 0;
+
+            font-size: 23px;
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .banner-description {
+            max-width: 250px;
+
+            margin: 8px 0 0;
+
+            color: #aaa4aa;
+
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .banner-button {
+            width: max-content;
+
+            margin-top: 12px;
+
+            padding: 9px 14px;
+
+            border-radius: 10px;
+
+            background: #ff1988;
+
+            color: #ffffff;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .banner-product {
+            position: absolute;
+
+            right: 25px;
+            bottom: 20px;
+
+            z-index: 2;
+
+            font-size: 70px;
+
+            filter:
+                drop-shadow(
+                    0 15px 16px
+                    rgba(0,0,0,.6)
+                );
+        }
+
+        .banner-arrow {
+            position: absolute;
+
+            top: 50%;
+
+            width: 31px;
+            height: 31px;
+
+            z-index: 5;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transform: translateY(-50%);
+
+            border-radius: 50%;
+
+            background:
+                rgba(0,0,0,.28);
+
+            color: white;
+
+            font-size: 22px;
+        }
+
+        .banner-arrow.left {
+            left: 7px;
+        }
+
+        .banner-arrow.right {
+            right: 7px;
+        }
+
+        .banner-dots {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            margin: 10px 0 20px;
+        }
+
+        .banner-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #3c2835;
+        }
+
+        .banner-dot.active {
+            width: 8px;
+            height: 8px;
+
+            background: #ff2b98;
+
+            box-shadow:
+                0 0 12px
+                rgba(255, 40, 145, .5);
+        }
+
+
+        /* =========================
+           TITLES
+        ========================= */
+
+        .section-title {
+            margin: 0 0 12px 2px;
+
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+
+        /* =========================
+           CATEGORIES
+        ========================= */
+
+        .categories-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 10px;
+
+            margin-bottom: 24px;
+        }
+
+        .category-card {
+            min-height: 126px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 8px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #24151f,
+                    #1a1117
+                );
+
+            border: 1px solid #2a2027;
+        }
+
+        .category-card:active {
+            transform: scale(.96);
+        }
+
+        .category-icon {
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 8px;
+
+            font-size: 46px;
+        }
+
+        .category-name {
+            font-size: 13px;
+            font-weight: 700;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           PRODUCTS
+        ========================= */
+
+        .products-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 10px;
+        }
+
+        .product-card {
+            overflow: hidden;
+
+            border-radius: 17px;
+
+            background: #191217;
+
+            border: 1px solid #292027;
+        }
+
+        .product-image {
+            height: 150px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255,30,143,.09),
+                    transparent 65%
+                );
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 8px;
+        }
+
+        .product-placeholder {
+            font-size: 62px;
+        }
+
+        .product-info {
+            padding: 10px;
+        }
+
+        .product-name {
+            min-height: 38px;
+
+            margin: 0;
+
+            font-size: 14px;
+
+            line-height: 1.3;
+        }
+
+        .product-bottom {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-top: 8px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .add-button {
+            width: 35px;
+            height: 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #ff1988;
+
+            color: white;
+
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+
+        /* =========================
+           CART
+        ========================= */
+
+        .cart-floating {
+            position: fixed;
+
+            right:
+                max(
+                    18px,
+                    calc((100vw - 520px) / 2 + 14px)
+                );
+
+            bottom: 18px;
+
+            width: 58px;
+            height: 58px;
+
+            z-index: 100;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff2390,
+                    #c80b68
+                );
+
+            color: white;
+
+            font-size: 25px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(255,25,135,.3);
+        }
+
+        .cart-badge {
+            position: absolute;
+
+            top: -5px;
+            right: -5px;
+
+            min-width: 20px;
+            height: 20px;
+
+            padding: 0 4px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #fff;
+
+            color: #ff1988;
+
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+
+        /* =========================
+           PAGES
+        ========================= */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 16px;
+
+            margin-bottom: 12px;
+
+            border-radius: 16px;
+
+            background: #1b1419;
+        }
+
+        .profile-avatar {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #53ddcf,
+                    #2db8a8
+                );
+
+            color: #111;
+
+            font-size: 29px;
+            font-weight: 900;
+        }
+
+        .profile-name {
+            margin: 0 0 4px;
+
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .profile-id,
+        .profile-orders {
+            margin: 3px 0;
+
+            color: #7d757c;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           LOYALTY
+        ========================= */
+
+        .loyalty-card {
+            padding: 18px;
+
+            margin-bottom: 16px;
+
+            border-radius: 18px;
+
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(255,30,140,.2),
+                    transparent 35%
+                ),
+                #111;
+
+            border: 1px solid #292128;
+        }
+
+        .loyalty-title {
+            margin: 0;
+
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .loyalty-description {
+            margin: 5px 0 17px;
+
+            color: #918991;
+
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .loyalty-description span {
+            color: #ff44a5;
+
+            font-weight: 900;
+        }
+
+        .stickers {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 8px;
+        }
+
+        .sticker {
+            aspect-ratio: 1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border: 1px solid #3a2d34;
+
+            color: #645a63;
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .sticker.active {
+            border-color: transparent;
+
+            color: #fff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff238f,
+                    #cb0d6a
+                );
+        }
+
+        .discount-status {
+            margin-top: 14px;
+
+            padding: 11px;
+
+            border-radius: 11px;
+
+            background: #1b1419;
+
+            color: #aaa;
+
+            font-size: 12px;
+        }
+
+        .discount-status.ready {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff238f,
+                    #cb0d6a
+                );
+
+            color: white;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           ORDERS
+        ========================= */
+
+        .orders-card {
+            padding: 25px 16px;
+
+            margin-bottom: 15px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            background: #1b1419;
+        }
+
+        .orders-text {
+            margin: 0 0 15px;
+
+            color: #827980;
+
+            font-size: 14px;
+        }
+
+        .main-button {
+            padding: 11px 20px;
+
+            border-radius: 10px;
+
+            background: #ff1988;
+
+            color: white;
+
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+
+        /* =========================
+           PROFILE MENU
+        ========================= */
+
+        .profile-menu {
+            overflow: hidden;
+
+            border-radius: 16px;
+
+            background: #1b1419;
+        }
+
+        .profile-item {
+            min-height: 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 10px 15px;
+
+            border-bottom: 1px solid #2a2026;
+        }
+
+        .profile-item:last-child {
+            border-bottom: 0;
+        }
+
+        .profile-item-left {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+        }
+
+        .profile-item-icon {
+            width: 37px;
+            height: 37px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #281b22;
+        }
+
+        .profile-item-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .profile-item-subtitle {
+            margin-top: 2px;
+
+            color: #726a72;
+
+            font-size: 11px;
+        }
+
+        .profile-arrow {
+            color: #746b73;
+
+            font-size: 24px;
+        }
+
+
+        /* =========================
+           OVERLAY
+        ========================= */
+
+        .overlay {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 500;
+
+            display: none;
+
+            align-items: flex-end;
+
+            background:
+                rgba(0,0,0,.72);
+
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .bottom-sheet {
+            width: 100%;
+            max-width: 520px;
+
+            max-height: 88vh;
+
+            overflow-y: auto;
+
+            margin: auto auto 0;
+
+            padding: 18px;
+
+            border-radius:
+                23px 23px 0 0;
+
+            background: #120d10;
+        }
+
+        .sheet-header {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 16px;
+        }
+
+        .sheet-title {
+            margin: 0;
+
+            font-size: 21px;
+            font-weight: 900;
+        }
+
+        .close-button {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: #281b21;
+
+            color: #fff;
+
+            font-size: 22px;
+        }
+
+
+        /* =========================
+           CART ITEMS
+        ========================= */
+
+        .cart-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 10px;
+
+            margin-bottom: 8px;
+
+            border-radius: 13px;
+
+            background: #1b1419;
+        }
+
+        .cart-item-image {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            background: #281b21;
+
+            overflow: hidden;
+
+            font-size: 25px;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+        }
+
+        .cart-info {
+            flex: 1;
+
+            min-width: 0;
+        }
+
+        .cart-name {
+            margin: 0 0 4px;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .cart-price {
+            color: #ff5eaf;
+
+            font-size: 12px;
+        }
+
+        .quantity {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+        .quantity button {
+            width: 28px;
+            height: 28px;
+
+            border-radius: 8px;
+
+            background: #33232b;
+
+            color: white;
+        }
+
+        .quantity-value {
+            width: 20px;
+
+            text-align: center;
+
+            font-size: 13px;
+        }
+
+        .cart-total {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            padding-top: 15px;
+
+            margin-top: 15px;
+
+            border-top: 1px solid #302329;
+        }
+
+        .cart-total-label {
+            color: #82767f;
+        }
+
+        .cart-total-value {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .discount-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            border-radius: 10px;
+
+            background: #1b1419;
+
+            font-size: 12px;
+        }
+
+        .discount-row strong {
+            color: #62e7c0;
+        }
+
+        .confirm-box {
+            margin-top: 12px;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            background: #21151c;
+
+            color: #b8aeb5;
+
+            font-size: 12px;
+
+            line-height: 1.45;
+        }
+
+        .contact-button {
+            width: 100%;
+
+            margin-top: 15px;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff208c,
+                    #c90c68
+                );
+
+            color: white;
+
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-input {
+            width: 100%;
+
+            padding: 14px;
+
+            outline: none;
+
+            border-radius: 12px;
+
+            border: 1px solid #38272f;
+
+            background: #1d151a;
+
+            color: white;
+
+            font-size: 14px;
+        }
+
+        .search-results {
+            margin-top: 15px;
+        }
+
+        .search-result {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 10px;
+
+            margin-bottom: 8px;
+
+            border-radius: 12px;
+
+            background: #1b1419;
+        }
+
+
+        /* =========================
+           TOAST
+        ========================= */
+
+        .toast {
+            position: fixed;
+
+            left: 50%;
+            bottom: 92px;
+
+            z-index: 1000;
+
+            padding: 12px 17px;
+
+            border-radius: 12px;
+
+            background: #291b22;
+
+            border: 1px solid #443039;
+
+            color: white;
+
+            font-size: 13px;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transform:
+                translate(-50%, 15px);
+
+            transition: .25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+
+            transform:
+                translate(-50%, 0);
+        }
+
+
+        .footer {
+            margin-top: 30px;
+
+            text-align: center;
+
+            color: #51454b;
+
+            font-size: 11px;
+        }
+
+
+        @media (max-width: 370px) {
+
+            .app {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+            .category-card {
+                min-height: 114px;
+            }
+
+            .category-icon {
+                height: 58px;
+                font-size: 40px;
+            }
+
+            .category-name {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                SZ
+            </div>
+
+            <div class="brand-name">
+                SUB-ZERO SILVER
+            </div>
+
+        </div>
+
+        <button
+            class="search-btn"
+            onclick="openSearch()"
+        >
+            ⌕
+        </button>
+
+    </header>
+
+
+    <!-- =========================
+         PROFILE
+    ========================== -->
+
+    <div
+        class="profile-button"
+        onclick="changeScreen('profile')"
+    >
+
+        <div
+            class="profile-mini-avatar"
+            id="miniAvatar"
+        >
+            S
+        </div>
+
+        <div class="profile-button-text">
+            Профиль
+        </div>
+
+        <div class="profile-button-arrow">
+            ›
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         SHOP
+    ========================== -->
+
+    <main
+        id="shopPage"
+        class="page active"
+    >
+
+
+        <!-- BANNERS -->
+
+        <section class="banner">
+
+
+            <!-- БАННЕР 1 -->
+
+            <div class="banner-slide active">
+
+                <div class="banner-content">
+
+                    <div class="banner-small">
+                        SUB-ZERO SILVER
+                    </div>
+
+                    <h1 class="banner-title">
+                        Добро пожаловать
+                    </h1>
+
+                    <p class="banner-description">
+                        Выберите категорию
+                        и добавьте товары
+                        в корзину.
+                    </p>
+
+                    <button
+                        class="banner-button"
+                        onclick="scrollToProducts()"
+                    >
+                        Смотреть каталог
+                    </button>
+
+                </div>
+
+                <div class="banner-product">
+                    🛍️
+                </div>
+
+            </div>
+
+
+            <!-- БАННЕР 2 -->
+
+            <div class="banner-slide">
+
+                <div class="banner-content">
+
+                    <div class="banner-small">
+                        SUB-ZERO SILVER
+                    </div>
+
+                    <h1 class="banner-title">
+                        Карта лояльности
+                    </h1>
+
+                    <p class="banner-description">
+                        1 подтверждённый заказ =
+                        1 стикер.
+                        10 стикеров =
+                        скидка 10%.
+                    </p>
+
+                    <button
+                        class="banner-button"
+                        onclick="changeScreen('profile')"
+                    >
+                        Открыть карту
+                    </button>
+
+                </div>
+
+                <div class="banner-product">
+                    🎁
+                </div>
+
+            </div>
+
+
+            <button
+                class="banner-arrow left"
+                onclick="changeBanner(-1)"
+            >
+                ‹
+            </button>
+
+            <button
+                class="banner-arrow right"
+                onclick="changeBanner(1)"
+            >
+                ›
+            </button>
+
+        </section>
+
+
+        <div class="banner-dots">
+
+            <span
+                class="banner-dot active"
+            ></span>
+
+            <span
+                class="banner-dot"
+            ></span>
+
+        </div>
+
+
+        <!-- CATEGORIES -->
+
+        <h2 class="section-title">
+            Категории
+        </h2>
+
+
+        <section class="categories-grid">
+
+
+            <div
+                class="category-card"
+                onclick="openCategory('Жидкости')"
+            >
+
+                <div class="category-icon">
+                    🧪
+                </div>
+
+                <div class="category-name">
+                    Жидкости
+                </div>
+
+            </div>
+
+
+            <div
+                class="category-card"
+                onclick="openCategory('Картриджи')"
+            >
+
+                <div class="category-icon">
+                    📦
+                </div>
+
+                <div class="category-name">
+                    Картриджи
+                </div>
+
+            </div>
+
+
+            <div
+                class="category-card"
+                onclick="openCategory('Аксессуары')"
+            >
+
+                <div class="category-icon">
+                    🔧
+                </div>
+
+                <div class="category-name">
+                    Аксессуары
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+
+        <h2 class="section-title">
+            Товары
+        </h2>
+
+        <section
+            class="products-grid"
+            id="productsGrid"
+        ></section>
+
+
+        <div class="footer">
+            SUB-ZERO SILVER
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         PROFILE PAGE
+    ========================== -->
+
+    <main
+        id="profilePage"
+        class="page"
+    >
+
+
+        <section class="profile-card">
+
+            <div
+                class="profile-avatar"
+                id="profileAvatar"
+            >
+                S
+            </div>
+
+            <div>
+
+                <h2
+                    class="profile-name"
+                    id="profileName"
+                >
+                    Пользователь
+                </h2>
+
+                <p
+                    class="profile-id"
+                    id="profileId"
+                >
+                    ID: —
+                </p>
+
+                <p class="profile-orders">
+
+                    Заказов:
+
+                    <span id="ordersCount">
+                        0
+                    </span>
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOYALTY -->
+
+        <section class="loyalty-card">
+
+            <h3 class="loyalty-title">
+                ВАША КАРТА ЛОЯЛЬНОСТИ
+            </h3>
+
+            <p class="loyalty-description">
+
+                1 подтверждённый заказ =
+                <span>1 стикер</span>.
+
+                <br>
+
+                10 стикеров =
+                <span>скидка 10%</span>.
+
+            </p>
+
+
+            <div
+                class="stickers"
+                id="stickers"
+            ></div>
+
+
+            <div
+                class="discount-status"
+                id="discountStatus"
+            >
+                Стикеров: 0/10
+            </div>
+
+        </section>
+
+
+        <h2 class="section-title">
+            История заказов
+        </h2>
+
+
+        <section class="orders-card">
+
+            <p
+                class="orders-text"
+                id="ordersText"
+            >
+                Заказы будут отображаться
+                после подтверждения.
+            </p>
+
+            <button
+                class="main-button"
+                onclick="changeScreen('shop')"
+            >
+                Перейти в каталог
+            </button>
+
+        </section>
+
+
+        <h2 class="section-title">
+            Мои разделы
+        </h2>
+
+
+        <section class="profile-menu">
+
+
+            <div
+                class="profile-item"
+                onclick="showToast('Личные данные')"
+            >
+
+                <div class="profile-item-left">
+
+                    <div class="profile-item-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <div class="profile-item-title">
+                            Личные данные
+                        </div>
+
+                        <div class="profile-item-subtitle">
+                            Имя и Telegram ID
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-arrow">
+                    ›
+                </div>
+
+            </div>
+
+
+            <div
+                class="profile-item"
+                onclick="showToast('История покупок')"
+            >
+
+                <div class="profile-item-left">
+
+                    <div class="profile-item-icon">
+                        📦
+                    </div>
+
+                    <div>
+
+                        <div class="profile-item-title">
+                            История заказов
+                        </div>
+
+                        <div class="profile-item-subtitle">
+                            Ваши покупки
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-arrow">
+                    ›
+                </div>
+
+            </div>
+
+
+            <div
+                class="profile-item"
+                onclick="showToast('Стикеры начисляются после подтверждения заказа')"
+            >
+
+                <div class="profile-item-left">
+
+                    <div class="profile-item-icon">
+                        🎁
+                    </div>
+
+                    <div>
+
+                        <div class="profile-item-title">
+                            Бонусы
+                        </div>
+
+                        <div class="profile-item-subtitle">
+                            Стикеры и скидка 10%
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-arrow">
+                    ›
+                </div>
+
+            </div>
+
+
+            <div
+                class="profile-item"
+                onclick="openTelegramContact()"
+            >
+
+                <div class="profile-item-left">
+
+                    <div class="profile-item-icon">
+                        💬
+                    </div>
+
+                    <div>
+
+                        <div class="profile-item-title">
+                            Контакты
+                        </div>
+
+                        <div class="profile-item-subtitle">
+                            @Evgeniya_338
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-arrow">
+                    ›
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <div class="footer">
+            SUB-ZERO SILVER
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     FLOATING CART
+========================== -->
+
+<button
+    class="cart-floating"
+    onclick="openCart()"
+>
+
+    🛒
+
+    <span
+        class="cart-badge"
+        id="cartBadge"
+    >
+        0
+    </span>
+
+</button>
+
+
+<!-- =========================
+     CART
+========================== -->
+
+<div
+    class="overlay"
+    id="cartOverlay"
+    onclick="closeCartBackground(event)"
+>
+
+    <div class="bottom-sheet">
+
+        <div class="sheet-header">
+
+            <h2 class="sheet-title">
+                Корзина
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeCart()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="cartContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SEARCH
+========================== -->
+
+<div
+    class="overlay"
+    id="searchOverlay"
+    onclick="closeSearchBackground(event)"
+>
+
+    <div class="bottom-sheet">
+
+        <div class="sheet-header">
+
+            <h2 class="sheet-title">
+                Поиск
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeSearch()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <input
+            class="search-input"
+            id="searchInput"
+            placeholder="Введите название товара..."
+            oninput="searchProducts(this.value)"
+        >
+
+
+        <div
+            class="search-results"
+            id="searchResults"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+
+/* =========================
+   TELEGRAM
+========================= */
+
+const tg =
+    window.Telegram?.WebApp || null;
+
+
+if (tg) {
+
+    tg.ready();
+
+    tg.expand();
+
+    try {
+
+        tg.setHeaderColor("#090909");
+
+        tg.setBackgroundColor("#090909");
+
+    } catch (error) {}
+
+}
+
+
+/* =========================
+   SELLER
+========================= */
+
+const SELLER_USERNAME =
+    "Evgeniya_338";
+
+const SELLER_URL =
+    "https://t.me/" + SELLER_USERNAME;
+
+
+/* =========================
+   PRODUCTS
+=========================
+
+   Здесь меняются товары.
+
+   image:
+   путь к фотографии.
+
+   Например:
+
+   images/1.jpg
+
+========================= */
+
+const products = [
+
+    {
+        id: 1,
+        name: "Товар 1",
+        category: "Жидкости",
+        price: 25,
+        image: "images/1.jpg",
+        icon: "🧪"
+    },
+
+    {
+        id: 2,
+        name: "Товар 2",
+        category: "Жидкости",
+        price: 30,
+        image: "images/2.jpg",
+        icon: "🧴"
+    },
+
+    {
+        id: 3,
+        name: "Товар 3",
+        category: "Картриджи",
+        price: 18,
+        image: "images/3.jpg",
+        icon: "📦"
+    },
+
+    {
+        id: 4,
+        name: "Товар 4",
+        category: "Картриджи",
+        price: 22,
+        image: "images/4.jpg",
+        icon: "📦"
+    },
+
+    {
+        id: 5,
+        name: "Товар 5",
+        category: "Аксессуары",
+        price: 35,
+        image: "images/5.jpg",
+        icon: "🔧"
+    },
+
+    {
+        id: 6,
+        name: "Товар 6",
+        category: "Аксессуары",
+        price: 40,
+        image: "images/6.jpg",
+        icon: "⚙️"
+    }
+
+];
+
+
+/* =========================
+   STATE
+========================= */
+
+let cart =
+    JSON.parse(
+        localStorage.getItem(
+            "subzero_cart"
+        ) || "[]"
+    );
+
+
+let currentCategory =
+    "Все";
+
+
+let currentBanner = 0;
+
+
+/*
+   Это только локальное отображение.
+
+   Настоящие стикеры должны
+   храниться в SQLite через bot.py.
+*/
+
+let loyalty =
+    JSON.parse(
+        localStorage.getItem(
+            "subzero_loyalty"
+        ) ||
+        '{"stickers":0,"discount_available":false,"orders":0}'
+    );
+
+
+/* =========================
+   MONEY
+========================= */
+
+function money(value) {
+
+    return new Intl.NumberFormat(
+        "ru-RU",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    ).format(value) + " Br";
+
+}
+
+
+/* =========================
+   TELEGRAM USER
+========================= */
+
+function getTelegramUser() {
+
+    return tg?.initDataUnsafe?.user || null;
+
+}
+
+
+function initUser() {
+
+    const user =
+        getTelegramUser();
+
+
+    if (!user) {
+        return;
+    }
+
+
+    const fullName =
+        [
+            user.first_name,
+            user.last_name
+        ]
+        .filter(Boolean)
+        .join(" ");
+
+
+    const displayName =
+        user.username
+            ? "@" + user.username
+            : fullName || "Пользователь";
+
+
+    const letter =
+        (
+            user.first_name ||
+            "S"
+        )
+        .charAt(0)
+        .toUpperCase();
+
+
+    document
+        .getElementById("profileName")
+        .textContent =
+            displayName;
+
+
+    document
+        .getElementById("profileId")
+        .textContent =
+            "ID: " + user.id;
+
+
+    document
+        .getElementById("miniAvatar")
+        .textContent =
+            letter;
+
+
+    document
+        .getElementById("profileAvatar")
+        .textContent =
+            letter;
+
+}
+
+
+/* =========================
+   SCREENS
+========================= */
+
+function changeScreen(screen) {
+
+    document
+        .getElementById("shopPage")
+        .classList
+        .toggle(
+            "active",
+            screen !== "profile"
+        );
+
+
+    document
+        .getElementById("profilePage")
+        .classList
+        .toggle(
+            "active",
+            screen === "profile"
+        );
+
+
+    if (screen === "profile") {
+
+        renderLoyalty();
+
+    }
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+function renderProducts() {
+
+    const container =
+        document.getElementById(
+            "productsGrid"
+        );
+
+
+    let list =
+        products;
+
+
+    if (
+        currentCategory !==
+        "Все"
+    ) {
+
+        list =
+            products.filter(
+                product =>
+                    product.category ===
+                    currentCategory
+            );
+
+    }
+
+
+    container.innerHTML =
+        list.map(product => `
+
+            <article
+                class="product-card"
+            >
+
+                <div
+                    class="product-image"
+                >
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        onerror="
+                            this.style.display='none';
+                            this.nextElementSibling.style.display='block';
+                        "
+                    >
+
+                    <div
+                        class="product-placeholder"
+                        style="display:none"
+                    >
+                        ${product.icon}
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="product-info"
+                >
+
+                    <h3
+                        class="product-name"
+                    >
+                        ${product.name}
+                    </h3>
+
+
+                    <div
+                        class="product-bottom"
+                    >
+
+                        <div
+                            class="product-price"
+                        >
+                            ${money(product.price)}
+                        </div>
+
+
+                        <button
+                            class="add-button"
+                            onclick="
+                                addToCart(${product.id})
+                            "
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `)
+        .join("");
+
+}
+
+
+/* =========================
+   CATEGORY
+========================= */
+
+function openCategory(category) {
+
+    currentCategory =
+        category;
+
+
+    renderProducts();
+
+
+    setTimeout(() => {
+
+        document
+            .getElementById(
+                "productsGrid"
+            )
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }, 100);
+
+}
+
+
+/* =========================
+   CART
+========================= */
+
+function addToCart(id) {
+
+    const item =
+        cart.find(
+            product =>
+                product.id === id
+        );
+
+
+    if (item) {
+
+        item.quantity++;
+
+    } else {
+
+        cart.push({
+            id: id,
+            quantity: 1
+        });
+
+    }
+
+
+    saveCart();
+
+    updateCart();
+
+
+    const product =
+        products.find(
+            item =>
+                item.id === id
+        );
+
+
+    if (product) {
+
+        showToast(
+            product.name +
+            " добавлен в корзину"
+        );
+
+    }
+
+
+    try {
+
+        tg?.HapticFeedback
+            ?.impactOccurred(
+                "light"
+            );
+
+    } catch (error) {}
+
+}
+
+
+function decrease(id) {
+
+    const item =
+        cart.find(
+            product =>
+                product.id === id
+        );
+
+
+    if (!item) {
+        return;
+    }
+
+
+    item.quantity--;
+
+
+    if (item.quantity <= 0) {
+
+        cart =
+            cart.filter(
+                product =>
+                    product.id !== id
+            );
+
+    }
+
+
+    saveCart();
+
+    updateCart();
+
+    renderCart();
+
+}
+
+
+function increase(id) {
+
+    addToCart(id);
+
+    renderCart();
+
+}
+
+
+function saveCart() {
+
+    localStorage.setItem(
+        "subzero_cart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+function getCartCount() {
+
+    return cart.reduce(
+        (sum, item) =>
+            sum + item.quantity,
+        0
+    );
+
+}
+
+
+function updateCart() {
+
+    document
+        .getElementById(
+            "cartBadge"
+        )
+        .textContent =
+            getCartCount();
+
+}
+
+
+/* =========================
+   OPEN CART
+========================= */
+
+function openCart() {
+
+    renderCart();
+
+    document
+        .getElementById(
+            "cartOverlay"
+        )
+        .classList
+        .add("active");
+
+}
+
+
+function closeCart() {
+
+    document
+        .getElementById(
+            "cartOverlay"
+        )
+        .classList
+        .remove("active");
+
+}
+
+
+function closeCartBackground(event) {
+
+    if (
+        event.target.id ===
+        "cartOverlay"
+    ) {
+
+        closeCart();
+
+    }
+
+}
+
+
+/* =========================
+   RENDER CART
+========================= */
+
+function renderCart() {
+
+    const content =
+        document.getElementById(
+            "cartContent"
+        );
+
+
+    if (!cart.length) {
+
+        content.innerHTML = `
+
+            <div
+                style="
+                    padding:35px 10px;
+                    text-align:center;
+                    color:#7e747b;
+                "
+            >
+
+                🛒
+
+                <div
+                    style="margin-top:10px"
+                >
+                    Корзина пока пустая
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    let subtotal = 0;
+
+
+    content.innerHTML =
+        cart
+            .map(item => {
+
+                const product =
+                    products.find(
+                        p =>
+                            p.id ===
+                            item.id
+                    );
+
+
+                if (!product) {
+                    return "";
+                }
+
+
+                subtotal +=
+                    product.price *
+                    item.quantity;
+
+
+                return `
+
+                    <div
+                        class="cart-item"
+                    >
+
+                        <div
+                            class="cart-item-image"
+                        >
+
+                            <img
+                                src="${product.image}"
+                                alt=""
+                                onerror="
+                                    this.style.display='none';
+                                    this.parentElement.textContent='${product.icon}';
+                                "
+                            >
+
+                        </div>
+
+
+                        <div
+                            class="cart-info"
+                        >
+
+                            <p
+                                class="cart-name"
+                            >
+                                ${product.name}
+                            </p>
+
+                            <div
+                                class="cart-price"
+                            >
+                                ${money(product.price)}
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="quantity"
+                        >
+
+                            <button
+                                onclick="
+                                    decrease(${product.id})
+                                "
+                            >
+                                −
+                            </button>
+
+
+                            <div
+                                class="quantity-value"
+                            >
+                                ${item.quantity}
+                            </div>
+
+
+                            <button
+                                onclick="
+                                    increase(${product.id})
+                                "
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            })
+            .join("");
+
+
+    const hasDiscount =
+        Boolean(
+            loyalty.discount_available
+        );
+
+
+    const discount =
+        hasDiscount
+            ? subtotal * 0.10
+            : 0;
+
+
+    const total =
+        subtotal - discount;
+
+
+    content.innerHTML += `
+
+        <div
+            class="cart-total"
+        >
+
+            <div
+                class="cart-total-label"
+            >
+                Итого
+            </div>
+
+            <div
+                class="cart-total-value"
+            >
+                ${money(total)}
+            </div>
+
+        </div>
+
+
+        ${
+            hasDiscount
+                ? `
+
+                    <div
+                        class="discount-row"
+                    >
+
+                        <span>
+                            Скидка 10%
+                        </span>
+
+                        <strong>
+                            − ${money(discount)}
+                        </strong>
+
+                    </div>
+
+                `
+                : ""
+        }
+
+
+        <div
+            class="confirm-box"
+        >
+
+            После нажатия
+            «Подтвердить заказ»
+            заказ будет отправлен
+            в Telegram.
+
+            <br><br>
+
+            Стикер начисляется
+            только после подтверждения
+            заказа продавцом.
+
+        </div>
+
+
+        <button
+            class="contact-button"
+            onclick="confirmOrder()"
+        >
+            Подтвердить заказ
+        </button>
+
+
+        <div
+            class="seller-card"
+            style="
+                margin-top:14px;
+                padding:15px;
+                border-radius:14px;
+                background:#1b1419;
+                text-align:center;
+            "
+        >
+
+            <div
+                style="
+                    color:#82767f;
+                    font-size:11px;
+                    margin-bottom:5px;
+                "
+            >
+                Продавец
+            </div>
+
+            <a
+                href="${SELLER_URL}"
+                target="_blank"
+                style="
+                    color:#ff3c9d;
+                    font-size:15px;
+                    font-weight:900;
+                    text-decoration:none;
+                "
+            >
+                @${SELLER_USERNAME}
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   CONFIRM ORDER
+========================= */
+
+function confirmOrder() {
+
+    if (!cart.length) {
+
+        showToast(
+            "Корзина пустая"
+        );
+
+        return;
+
+    }
+
+
+    const user =
+        getTelegramUser();
+
+
+    if (!user) {
+
+        showToast(
+            "Откройте магазин через Telegram"
+        );
+
+        return;
+
+    }
+
+
+    let subtotal = 0;
+
+
+    const items =
+        cart.map(item => {
+
+            const product =
+                products.find(
+                    p =>
+                        p.id ===
+                        item.id
+                );
+
+
+            subtotal +=
+                product.price *
+                item.quantity;
+
+
+            return {
+
+                id: product.id,
+
+                name: product.name,
+
+                category:
+                    product.category,
+
+                quantity:
+                    item.quantity,
+
+                price:
+                    product.price
+
+            };
+
+        });
+
+
+    const discount =
+        loyalty.discount_available
+            ? subtotal * 0.10
+            : 0;
+
+
+    const total =
+        subtotal - discount;
+
+
+    const order = {
+
+        action: "order",
+
+        order_id:
+            "ORD-" +
+            Date.now(),
+
+        telegram_id:
+            user.id,
+
+        username:
+            user.username || "",
+
+        first_name:
+            user.first_name || "",
+
+        items: items,
+
+        subtotal:
+            subtotal,
+
+        discount:
+            discount,
+
+        total:
+            total,
+
+        discount_used:
+            Boolean(
+                loyalty.discount_available
+            ),
+
+        created_at:
+            new Date().toISOString()
+
+    };
+
+
+    /*
+       ГЛАВНОЕ:
+
+       Отправляем заказ
+       боту Telegram.
+
+       bot.py получит
+       message.web_app_data
+    */
+
+    if (tg) {
+
+        try {
+
+            tg.sendData(
+                JSON.stringify(order)
+            );
+
+
+            showToast(
+                "Заказ отправлен!"
+            );
+
+
+            cart = [];
+
+
+            saveCart();
+
+            updateCart();
+
+            closeCart();
+
+
+            return;
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    showToast(
+        "Откройте магазин через Telegram"
+    );
+
+}
+
+
+/* =========================
+   LOYALTY
+========================= */
+
+function renderLoyalty() {
+
+    const stickers =
+        Math.max(
+            0,
+            Math.min(
+                10,
+                Number(
+                    loyalty.stickers
+                ) || 0
+            )
+        );
+
+
+    document
+        .getElementById(
+            "stickers"
+        )
+        .innerHTML =
+            Array
+                .from(
+                    {
+                        length: 10
+                    },
+                    (_, index) => `
+
+                        <div
+                            class="
+                                sticker
+                                ${
+                                    index <
+                                    stickers
+                                        ? "active"
+                                        : ""
+                                }
+                            "
+                        >
+                            ${index + 1}
+                        </div>
+
+                    `
+                )
+                .join("");
+
+
+    const status =
+        document.getElementById(
+            "discountStatus"
+        );
+
+
+    if (
+        loyalty.discount_available
+    ) {
+
+        status.className =
+            "discount-status ready";
+
+        status.textContent =
+            "🎉 Вам доступна скидка 10% на следующий заказ.";
+
+    } else {
+
+        status.className =
+            "discount-status";
+
+        status.textContent =
+            "Стикеров: " +
+            stickers +
+            "/10. Осталось: " +
+            (10 - stickers) +
+            ".";
+
+    }
+
+
+    document
+        .getElementById(
+            "ordersCount"
+        )
+        .textContent =
+            Number(
+                loyalty.orders
+            ) || 0;
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function openSearch() {
+
+    document
+        .getElementById(
+            "searchOverlay"
+        )
+        .classList
+        .add("active");
+
+
+    document
+        .getElementById(
+            "searchInput"
+        )
+        .value = "";
+
+
+    searchProducts("");
+
+
+    setTimeout(() => {
+
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .focus();
+
+    }, 100);
+
+}
+
+
+function closeSearch() {
+
+    document
+        .getElementById(
+            "searchOverlay"
+        )
+        .classList
+        .remove("active");
+
+}
+
+
+function closeSearchBackground(event) {
+
+    if (
+        event.target.id ===
+        "searchOverlay"
+    ) {
+
+        closeSearch();
+
+    }
+
+}
+
+
+function searchProducts(query) {
+
+    const results =
+        document.getElementById(
+            "searchResults"
+        );
+
+
+    const text =
+        query
+            .trim()
+            .toLowerCase();
+
+
+    const list =
+        text
+            ? products.filter(
+                product =>
+                    (
+                        product.name +
+                        " " +
+                        product.category
+                    )
+                    .toLowerCase()
+                    .includes(text)
+            )
+            : products.slice(0, 4);
+
+
+    if (!list.length) {
+
+        results.innerHTML = `
+
+            <div
+                style="
+                    padding:25px;
+                    text-align:center;
+                    color:#7e747c;
+                "
+            >
+                Ничего не найдено
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    results.innerHTML =
+        list
+            .map(
+                product => `
+
+                    <div
+                        class="search-result"
+                        onclick="
+                            closeSearch();
+                            addToCart(${product.id});
+                        "
+                    >
+
+                        <div
+                            style="font-size:30px"
+                        >
+                            ${product.icon}
+                        </div>
+
+
+                        <div
+                            style="
+                                flex:1;
+                                min-width:0;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    font-size:13px;
+                                    font-weight:700;
+                                "
+                            >
+                                ${product.name}
+                            </div>
+
+
+                            <div
+                                style="
+                                    margin-top:3px;
+                                    color:#ff55ab;
+                                    font-size:11px;
+                                "
+                            >
+                                ${product.category}
+                            </div>
+
+                        </div>
+
+
+                        <strong>
+                            ${money(product.price)}
+                        </strong>
+
+                    </div>
+
+                `
+            )
+            .join("");
+
+}
+
+
+/* =========================
+   BANNERS
+========================= */
+
+function changeBanner(direction) {
+
+    const slides =
+        document.querySelectorAll(
+            ".banner-slide"
+        );
+
+
+    const dots =
+        document.querySelectorAll(
+            ".banner-dot"
+        );
+
+
+    slides[currentBanner]
+        .classList
+        .remove("active");
+
+
+    dots[currentBanner]
+        .classList
+        .remove("active");
+
+
+    currentBanner +=
+        direction;
+
+
+    if (
+        currentBanner < 0
+    ) {
+
+        currentBanner =
+            slides.length - 1;
+
+    }
+
+
+    if (
+        currentBanner >=
+        slides.length
+    ) {
+
+        currentBanner = 0;
+
+    }
+
+
+    slides[currentBanner]
+        .classList
+        .add("active");
+
+
+    dots[currentBanner]
+        .classList
+        .add("active");
+
+}
+
+
+setInterval(
+    () => changeBanner(1),
+    5000
+);
+
+
+/* =========================
+   SCROLL
+========================= */
+
+function scrollToProducts() {
+
+    document
+        .getElementById(
+            "productsGrid"
+        )
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* =========================
+   TELEGRAM SELLER
+========================= */
+
+function openTelegramContact() {
+
+    if (tg) {
+
+        try {
+
+            tg.openTelegramLink(
+                SELLER_URL
+            );
+
+            return;
+
+        } catch (error) {}
+
+    }
+
+
+    window.open(
+        SELLER_URL,
+        "_blank"
+    );
+
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList
+        .add("show");
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList
+                    .remove("show");
+
+            },
+            2500
+        );
+
+}
+
+
+/* =========================
+   INIT
+========================= */
+
+initUser();
+
+renderProducts();
+
+updateCart();
+
+renderLoyalty();
+
+</script>
+
+</body>
+</html>
